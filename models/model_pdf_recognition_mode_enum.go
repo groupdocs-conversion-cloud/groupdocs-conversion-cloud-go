@@ -13,3 +13,18 @@ const (
 	PdfRecognitionModeEnumTextbox PdfRecognitionModeEnum = "Textbox"
 	PdfRecognitionModeEnumFlow    PdfRecognitionModeEnum = "Flow"
 )
+
+var pdfRecognitionModeEnumValues = []string{
+	"Textbox",
+	"Flow",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *PdfRecognitionModeEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, pdfRecognitionModeEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = PdfRecognitionModeEnum(v)
+	return nil
+}

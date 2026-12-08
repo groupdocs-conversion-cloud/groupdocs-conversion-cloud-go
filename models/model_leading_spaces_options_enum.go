@@ -14,3 +14,19 @@ const (
 	LeadingSpacesOptionsEnumPreserve        LeadingSpacesOptionsEnum = "Preserve"
 	LeadingSpacesOptionsEnumTrim            LeadingSpacesOptionsEnum = "Trim"
 )
+
+var leadingSpacesOptionsEnumValues = []string{
+	"ConvertToIndent",
+	"Preserve",
+	"Trim",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *LeadingSpacesOptionsEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, leadingSpacesOptionsEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = LeadingSpacesOptionsEnum(v)
+	return nil
+}

@@ -8,6 +8,7 @@
 package models
 
 import (
+	"encoding/json"
 	"time"
 )
 
@@ -41,4 +42,24 @@ type DocumentMetadata struct {
 	Layers []string `json:"Layers,omitempty"`
 	// Is document password protected
 	IsPasswordProtected bool `json:"IsPasswordProtected"`
+}
+
+// UnmarshalJSON decodes DocumentMetadata, accepting dates with or without a time zone.
+func (m *DocumentMetadata) UnmarshalJSON(data []byte) error {
+	type alias DocumentMetadata
+	aux := struct {
+		*alias
+		CreatedDate  *jsonTime `json:"CreatedDate"`
+		ModifiedDate *jsonTime `json:"ModifiedDate"`
+	}{alias: (*alias)(m)}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+	if aux.CreatedDate != nil {
+		m.CreatedDate = time.Time(*aux.CreatedDate)
+	}
+	if aux.ModifiedDate != nil {
+		m.ModifiedDate = time.Time(*aux.ModifiedDate)
+	}
+	return nil
 }

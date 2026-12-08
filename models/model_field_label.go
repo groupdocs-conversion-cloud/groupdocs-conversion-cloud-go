@@ -9,7 +9,8 @@ package models
 
 // Represents field label
 type FieldLabel struct {
-	Field FieldEnum `json:"Field"`
-	// The label e.g. \"Sender\"
+	// The field name
+	Field FieldEnum `json:"Field,omitempty"`
+	// The label e.g. "Sender"
 	Label string `json:"Label,omitempty"`
 }

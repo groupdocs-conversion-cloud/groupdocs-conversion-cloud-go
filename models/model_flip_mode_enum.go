@@ -15,3 +15,20 @@ const (
 	FlipModeEnumFlipY  FlipModeEnum = "FlipY"
 	FlipModeEnumFlipXY FlipModeEnum = "FlipXY"
 )
+
+var flipModeEnumValues = []string{
+	"None",
+	"FlipX",
+	"FlipY",
+	"FlipXY",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *FlipModeEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, flipModeEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = FlipModeEnum(v)
+	return nil
+}

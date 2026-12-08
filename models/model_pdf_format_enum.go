@@ -27,3 +27,32 @@ const (
 	PdfFormatEnumPdfX1A  PdfFormatEnum = "PdfX_1A"
 	PdfFormatEnumPdfX3   PdfFormatEnum = "PdfX3"
 )
+
+var pdfFormatEnumValues = []string{
+	"Default",
+	"PdfA_1A",
+	"PdfA_1B",
+	"PdfA_2A",
+	"PdfA_3A",
+	"PdfA_2B",
+	"PdfA_2U",
+	"PdfA_3B",
+	"PdfA_3U",
+	"v1_3",
+	"v1_4",
+	"v1_5",
+	"v1_6",
+	"v1_7",
+	"PdfX_1A",
+	"PdfX3",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *PdfFormatEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, pdfFormatEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = PdfFormatEnum(v)
+	return nil
+}

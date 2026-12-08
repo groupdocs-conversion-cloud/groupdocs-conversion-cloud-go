@@ -13,3 +13,18 @@ const (
 	TrailingSpacesOptionsEnumPreserve TrailingSpacesOptionsEnum = "Preserve"
 	TrailingSpacesOptionsEnumTrim     TrailingSpacesOptionsEnum = "Trim"
 )
+
+var trailingSpacesOptionsEnumValues = []string{
+	"Preserve",
+	"Trim",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *TrailingSpacesOptionsEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, trailingSpacesOptionsEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = TrailingSpacesOptionsEnum(v)
+	return nil
+}

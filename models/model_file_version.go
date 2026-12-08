@@ -8,6 +8,7 @@
 package models
 
 import (
+	"encoding/json"
 	"time"
 )
 
@@ -27,4 +28,20 @@ type FileVersion struct {
 	VersionId string `json:"VersionId,omitempty"`
 	// Specifies whether the file is (true) or is not (false) the latest version of an file.
 	IsLatest bool `json:"IsLatest"`
+}
+
+// UnmarshalJSON decodes FileVersion, accepting dates with or without a time zone.
+func (m *FileVersion) UnmarshalJSON(data []byte) error {
+	type alias FileVersion
+	aux := struct {
+		*alias
+		ModifiedDate *jsonTime `json:"ModifiedDate"`
+	}{alias: (*alias)(m)}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+	if aux.ModifiedDate != nil {
+		m.ModifiedDate = time.Time(*aux.ModifiedDate)
+	}
+	return nil
 }

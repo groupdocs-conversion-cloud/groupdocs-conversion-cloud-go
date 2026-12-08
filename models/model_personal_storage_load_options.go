@@ -9,10 +9,15 @@ package models
 
 // Options for loading personal storage documents.
 type PersonalStorageLoadOptions struct {
-	// The format of input file, (\"docx\", for example). This field must be filled with correct input file format when using ConvertDirect method, which accept input file as binary stream, and, because of that, API can correctly handle LoadOptions. In regular conversion, the input file format taken from the input file name and this field ignored.
+	// The format of input file, ("docx", for example). This field must be filled with correct input file format
+	// when using ConvertDirect method, which accept input file as binary stream, and,
+	// because of that, API can correctly handle LoadOptions.
+	// In regular conversion, the input file format taken from the input file name and this field ignored.
 	Format string `json:"Format,omitempty"`
 	// Folder which to be processed Default is Inbox
 	Folder string `json:"Folder,omitempty"`
-	// Controls how many levels in depth to perform conversion
-	Depth int32 `json:"Depth,omitempty"`
+	// How many levels of contained documents are converted: 1 converts the messages in the
+	// folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3.
+	// A negative value converts no contained document.
+	Depth *int32 `json:"Depth,omitempty"`
 }

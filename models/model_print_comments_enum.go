@@ -15,3 +15,20 @@ const (
 	PrintCommentsEnumPrintSheetEnd             PrintCommentsEnum = "PrintSheetEnd"
 	PrintCommentsEnumPrintWithThreadedComments PrintCommentsEnum = "PrintWithThreadedComments"
 )
+
+var printCommentsEnumValues = []string{
+	"PrintInPlace",
+	"PrintNoComments",
+	"PrintSheetEnd",
+	"PrintWithThreadedComments",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *PrintCommentsEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, printCommentsEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = PrintCommentsEnum(v)
+	return nil
+}

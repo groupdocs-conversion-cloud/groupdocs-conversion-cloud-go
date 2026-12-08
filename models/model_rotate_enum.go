@@ -15,3 +15,20 @@ const (
 	RotateEnumOn180 RotateEnum = "On180"
 	RotateEnumOn270 RotateEnum = "On270"
 )
+
+var rotateEnumValues = []string{
+	"None",
+	"On90",
+	"On180",
+	"On270",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *RotateEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, rotateEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = RotateEnum(v)
+	return nil
+}

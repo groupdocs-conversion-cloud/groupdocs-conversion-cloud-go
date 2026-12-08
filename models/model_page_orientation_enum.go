@@ -14,3 +14,19 @@ const (
 	PageOrientationEnumLandscape PageOrientationEnum = "Landscape"
 	PageOrientationEnumPortrait  PageOrientationEnum = "Portrait"
 )
+
+var pageOrientationEnumValues = []string{
+	"Default",
+	"Landscape",
+	"Portrait",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *PageOrientationEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, pageOrientationEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = PageOrientationEnum(v)
+	return nil
+}

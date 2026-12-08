@@ -8,6 +8,7 @@
 package models
 
 import (
+	"encoding/json"
 	"time"
 )
 
@@ -23,4 +24,20 @@ type StorageFile struct {
 	Size int64 `json:"Size"`
 	// File or folder path.
 	Path string `json:"Path,omitempty"`
+}
+
+// UnmarshalJSON decodes StorageFile, accepting dates with or without a time zone.
+func (m *StorageFile) UnmarshalJSON(data []byte) error {
+	type alias StorageFile
+	aux := struct {
+		*alias
+		ModifiedDate *jsonTime `json:"ModifiedDate"`
+	}{alias: (*alias)(m)}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+	if aux.ModifiedDate != nil {
+		m.ModifiedDate = time.Time(*aux.ModifiedDate)
+	}
+	return nil
 }

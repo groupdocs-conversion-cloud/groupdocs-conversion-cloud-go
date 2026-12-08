@@ -17,3 +17,22 @@ const (
 	NonFullScreenPageModeEnumUseOC          NonFullScreenPageModeEnum = "UseOC"
 	NonFullScreenPageModeEnumUseAttachments NonFullScreenPageModeEnum = "UseAttachments"
 )
+
+var nonFullScreenPageModeEnumValues = []string{
+	"UseNone",
+	"UseOutlines",
+	"UseThumbs",
+	"FullScreen",
+	"UseOC",
+	"UseAttachments",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *NonFullScreenPageModeEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, nonFullScreenPageModeEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = NonFullScreenPageModeEnum(v)
+	return nil
+}

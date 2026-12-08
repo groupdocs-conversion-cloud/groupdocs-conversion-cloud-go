@@ -10,9 +10,9 @@ package models
 // Metered license consumption information
 type ConsumptionResult struct {
 	// Amount of used credits
-	Credit float32 `json:"Credit"`
+	Credit float64 `json:"Credit"`
 	// Amount of MBs processed
-	Quantity float32 `json:"Quantity"`
+	Quantity float64 `json:"Quantity"`
 	// Billed API calls number
-	BilledApiCalls float32 `json:"BilledApiCalls"`
+	BilledApiCalls float64 `json:"BilledApiCalls"`
 }

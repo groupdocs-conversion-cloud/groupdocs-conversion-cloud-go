@@ -8,31 +8,15 @@
 package models
 
 import (
+	"encoding/json"
 	"time"
-)
-
-type MethodEnum string
-
-const (
-	MethodEnumConvert        MethodEnum = "Convert"
-	MethodEnumConvertAndSave MethodEnum = "ConvertAndSave"
-)
-
-type StatusEnum string
-
-const (
-	StatusEnumCreated  StatusEnum = "Created"
-	StatusEnumStarted  StatusEnum = "Started"
-	StatusEnumFailed   StatusEnum = "Failed"
-	StatusEnumCanceled StatusEnum = "Canceled"
-	StatusEnumFinished StatusEnum = "Finished"
 )
 
 // Operation status result
 type OperationResult struct {
 	Id       string                  `json:"Id"`
-	Method   MethodEnum              `json:"Method"`
-	Status   StatusEnum              `json:"Status"`
+	Method   MethodEnum              `json:"Method,omitempty"`
+	Status   StatusEnum              `json:"Status,omitempty"`
 	Created  time.Time               `json:"Created,omitempty"`
 	Started  time.Time               `json:"Started,omitempty"`
 	Failed   time.Time               `json:"Failed,omitempty"`
@@ -40,4 +24,36 @@ type OperationResult struct {
 	Finished time.Time               `json:"Finished,omitempty"`
 	Result   []StoredConvertedResult `json:"Result,omitempty"`
 	Error_   string                  `json:"Error,omitempty"`
+}
+
+// UnmarshalJSON decodes OperationResult, accepting dates with or without a time zone.
+func (m *OperationResult) UnmarshalJSON(data []byte) error {
+	type alias OperationResult
+	aux := struct {
+		*alias
+		Created  *jsonTime `json:"Created"`
+		Started  *jsonTime `json:"Started"`
+		Failed   *jsonTime `json:"Failed"`
+		Canceled *jsonTime `json:"Canceled"`
+		Finished *jsonTime `json:"Finished"`
+	}{alias: (*alias)(m)}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+	if aux.Created != nil {
+		m.Created = time.Time(*aux.Created)
+	}
+	if aux.Started != nil {
+		m.Started = time.Time(*aux.Started)
+	}
+	if aux.Failed != nil {
+		m.Failed = time.Time(*aux.Failed)
+	}
+	if aux.Canceled != nil {
+		m.Canceled = time.Time(*aux.Canceled)
+	}
+	if aux.Finished != nil {
+		m.Finished = time.Time(*aux.Finished)
+	}
+	return nil
 }

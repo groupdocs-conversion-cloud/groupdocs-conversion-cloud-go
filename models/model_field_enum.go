@@ -7,10 +7,8 @@
 
 package models
 
-// FieldEnum is the enum type for email fields
 type FieldEnum string
 
-// Define the constants for FieldEnum with string values
 const (
 	FieldEnumStart             FieldEnum = "Start"
 	FieldEnumTabField          FieldEnum = "TabField"
@@ -30,3 +28,33 @@ const (
 	FieldEnumAttachments       FieldEnum = "Attachments"
 	FieldEnumTo                FieldEnum = "To"
 )
+
+var fieldEnumValues = []string{
+	"Start",
+	"TabField",
+	"Subject",
+	"ShowTimeAs",
+	"Sent",
+	"RequiredAttendees",
+	"RecurrencePattern",
+	"Recurrence",
+	"PageHeader",
+	"Organizer",
+	"Location",
+	"Importance",
+	"From",
+	"End",
+	"Bcc",
+	"Attachments",
+	"To",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *FieldEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, fieldEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = FieldEnum(v)
+	return nil
+}

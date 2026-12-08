@@ -29,3 +29,34 @@ const (
 	PageSizeEnumA4         PageSizeEnum = "A4"
 	PageSizeEnumTabloid    PageSizeEnum = "Tabloid"
 )
+
+var pageSizeEnumValues = []string{
+	"Default",
+	"A3",
+	"Statement",
+	"Quarto",
+	"Paper11x17",
+	"Paper10x14",
+	"Letter",
+	"Legal",
+	"Ledger",
+	"Folio",
+	"Executive",
+	"EnvelopeDL",
+	"Custom",
+	"B5",
+	"B4",
+	"A5",
+	"A4",
+	"Tabloid",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *PageSizeEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, pageSizeEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = PageSizeEnum(v)
+	return nil
+}

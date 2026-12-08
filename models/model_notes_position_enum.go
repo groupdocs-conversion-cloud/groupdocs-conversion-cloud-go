@@ -14,3 +14,19 @@ const (
 	NotesPositionEnumBottomTruncated NotesPositionEnum = "BottomTruncated"
 	NotesPositionEnumBottomFull      NotesPositionEnum = "BottomFull"
 )
+
+var notesPositionEnumValues = []string{
+	"None",
+	"BottomTruncated",
+	"BottomFull",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *NotesPositionEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, notesPositionEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = NotesPositionEnum(v)
+	return nil
+}

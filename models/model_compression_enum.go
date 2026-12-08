@@ -16,3 +16,21 @@ const (
 	CompressionEnumCcitt4 CompressionEnum = "Ccitt4"
 	CompressionEnumRle    CompressionEnum = "Rle"
 )
+
+var compressionEnumValues = []string{
+	"Lzw",
+	"None",
+	"Ccitt3",
+	"Ccitt4",
+	"Rle",
+}
+
+// UnmarshalJSON accepts the enum value as a name or as a number (index of the value).
+func (e *CompressionEnum) UnmarshalJSON(data []byte) error {
+	v, err := unmarshalEnum(data, compressionEnumValues)
+	if err != nil {
+		return err
+	}
+	*e = CompressionEnum(v)
+	return nil
+}
